@@ -119,27 +119,10 @@ app.use(express.static("public"));
 
 // Home page
 app.get("/", (req, res) => {
-  res.send(`
-    <link rel="stylesheet" href="/css/styles.css">
-
-    <h1>Welcome to Nexora Solutions</h1>
-
-    <h2>Innovating Tomorrow. Today.</h2>
-
-    <p>
-      Nexora Solutions helps organizations use technology
-      to improve the way they work and prepare for the future.
-    </p>
-
-    <h2>What We Do</h2>
-
-    <ul>
-      <li>Digital transformation</li>
-      <li>AI-powered solutions</li>
-      <li>Business optimization</li>
-      <li>Strategic technology planning</li>
-    </ul>
-  `);
+    res.render("home", {
+        pageTitle: "Welcome to Nexora Solutions",
+        activePage: "home"
+    });
 });
 
 // About page
